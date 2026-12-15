@@ -2,7 +2,8 @@
 name = "2025.ploneconf.org"
 changelog = "CHANGELOG.md"
 version = "version.txt"
-compose = "docker-compose.yml"
+version_format = "calver"
+compose = ["docker-compose.yml"]
 
 [repository.towncrier]
 section = "Project"
@@ -11,7 +12,7 @@ settings = "towncrier.toml"
 [backend.package]
 name = "ploneconf.core"
 path = "backend"
-changelog = "backend/CHANGELOG.md"
+changelog = "backend/CHANGES.md"
 towncrier_settings = "backend/pyproject.toml"
 base_package = "Products.CMFPlone"
 publish = false
