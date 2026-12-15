@@ -136,48 +136,28 @@ If all steps complete successfully, the project is automatically deployed to the
 
 ### Live
 
-Deployment to the [live environment](https://2025.ploneconf.org) happens whenever a new release is created.
+Releases use [RepoPlone](https://github.com/ericof/repoplone) and CalVer
+(`YYYYMMDD.R`). The first release of the day ends in `.1`. Each subsequent
+release that day increments the counter.
 
-Releases are managed with [`repoplone`](https://github.com/ericof/repoplone).
+1. From a clean, up-to-date `main` checkout with frontend dependencies installed,
+   review the pending Towncrier fragments and preview the release.
 
-The usual workflow is:
-
-1. **Check the changelog**
-   At the repository root, run:
    ```bash
-   uvx repoplone changelog
-   ```
-   This will show how the [Changelog](./CHANGELOG.md) will be updated. Confirm that the changes look correct.
-
-2. **Create the release**
-   If everything looks good, create a new release with:
-   ```bash
-   uvx repoplone release <version>
-   ```
-   The `<version>` must follow the format:
-   ```
-   YYYYMMDD.R
-   ```
-   where:
-   - `YYYYMMDD` = release date
-   - `R` = point release for that day
-
-   Example:
-   ```bash
-   uvx repoplone release 20250826.2
+   repoplone changelog
+   repoplone release --dry-run
    ```
 
-   This will produce the following versions/tags:
-   - **Repository tag**: `20250826.2`
-   - **GitHub release**: `20250826.2`
-   - **Container images**: `20250826.2`
-   - **Backend package**: `20250826.2`
-   - **Frontend package**: `20250826.2.0`
+   The changelog preview may display the previous version. Check the proposed
+   version in the **Next version** step. Leave `version.txt` at the last release.
+   The separate `backend/version.txt` records the Plone dependency version.
 
-3. **Automatic deployment**
-   Once the release is created, GitHub Actions will:
-   - Build container images for the new tag
-   - Deploy them to the live environment
+2. When ready to deploy, run `repoplone release` and confirm the proposed version.
+   RepoPlone uses the same version for the repository and backend (for example
+   `20250926.2`) and adds `.0` for the frontend package (`20250926.2.0`).
+
+**Pushing a tag triggers the [live deployment workflow](.github/workflows/tag-release-deploy.yml).**
+A GitHub Release is optional.
 
 ## Credits and Acknowledgements 🙏
 

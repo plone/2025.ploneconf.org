@@ -98,7 +98,7 @@ filename = "CHANGES.md"
 start_string = "<!-- towncrier release notes start -->\n"
 title_format = "## {version} ({project_date})"
 template = "news/.changelog_template.jinja"
-issue_format = "[#{issue}](https://github.com/plone/ploneconf.core/issues/{issue})"
+issue_format = "[#{issue}](https://github.com/plone/2025.ploneconf.org/issues/{issue})"
 underlines = ["", "", ""]
 
 [[tool.towncrier.type]]
