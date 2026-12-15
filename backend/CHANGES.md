@@ -2,6 +2,13 @@
 
 <!-- towncrier release notes start -->
 
+## 20261215.1 (2026-12-15)
+
+
+### Bug fixes:
+
+- Latest Plone 6.1 patch release @fredvd 
+
 ## 20250926.2 (2025-09-26)
 
 No significant changes.

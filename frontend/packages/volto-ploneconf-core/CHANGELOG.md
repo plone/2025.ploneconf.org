@@ -8,6 +8,13 @@
 
 <!-- towncrier release notes start -->
 
+## 20261215.1.0 (2026-12-15)
+
+### Bugfix
+
+- Fix contrast on form field descriptions. @datakurre [#22](https://github.com/plone/2025.ploneconf.org/issues/22)
+- latest frontend 18 patch release @fredvd 
+
 ## 20250926.2.0 (2025-09-26)
 
 ### Feature

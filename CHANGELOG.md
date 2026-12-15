@@ -1,6 +1,33 @@
 # Changes
 
 <!-- towncrier release notes start -->
+## 20261215.1 (2026-12-15)
+
+### Backend
+
+
+#### Bug fixes:
+
+- Latest Plone 6.1 patch release @fredvd 
+
+
+
+### Frontend
+
+#### Bugfix
+
+- Fix contrast on form field descriptions. @datakurre [#22](https://github.com/plone/2025.ploneconf.org/issues/22)
+- latest frontend 18 patch release @fredvd 
+
+
+
+### Project
+
+No significant changes.
+
+
+
+
 
 ## 20250926.2 (2025-09-26)
 
