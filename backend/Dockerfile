@@ -1,11 +1,7 @@
 # syntax=docker/dockerfile:1.9
-ARG KC_VERSION=latest
-FROM ghcr.io/kitconcept/core-builder:${KC_VERSION:-latest} AS builder
+ARG KC_VERSION=2.2.1
+FROM ghcr.io/kitconcept/core-builder:${KC_VERSION} AS builder
 
-# Move skeleton folder
-RUN <<EOT
-    mv /app /app_base
-EOT
 # Install dependencies
 RUN --mount=type=cache,target=/root/.cache \
     --mount=type=bind,source=uv.lock,target=uv.lock \
@@ -31,8 +27,8 @@ RUN --mount=type=cache,target=/root/.cache \
 
 # Move skeleton files to /app
 RUN <<EOT
-    mv /app_base/* /app
-    rm -Rf /app_base
+    mv /app_skeleton/* /app
+    rmdir /app_skeleton
     mv scripts/create_site.py /app/scripts/create_site.py
 EOT
 
@@ -41,7 +37,7 @@ RUN <<EOT
     /app/bin/python /compile_mo.py
 EOT
 
-FROM ghcr.io/kitconcept/core-prod:${KC_VERSION:-latest}
+FROM ghcr.io/kitconcept/core-prod:${KC_VERSION}
 
 LABEL maintainer="Plone Foundation <admins@plone.org>" \
       org.label-schema.name="2025.ploneconf.org-backend" \
